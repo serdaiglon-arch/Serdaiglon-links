@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4c97ff">
+  <meta name="description" content="Retrouve tous les liens et actualités de Serdaiglon : YouTube, Scratch et Discord.">
+  <title>Serdaiglon • Tous mes liens</title>
+  <style>
+    :root {
+      --blue: #4c97ff;
+      --blue-dark: #2875d0;
+      --yellow: #ffbf00;
+      --orange: #ff8c1a;
+      --purple: #855cd6;
+      --green: #0fbd8c;
+      --ink: #252b3a;
+      --muted: #647084;
+      --paper: #fffdf7;
+      --card: #ffffff;
+      --line: #e8eaf0;
+      --shadow: 0 12px 30px rgba(37, 43, 58, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 8%, rgba(255,191,0,.20) 0 90px, transparent 91px),
+        radial-gradient(circle at 92% 18%, rgba(133,92,214,.15) 0 120px, transparent 121px),
+        linear-gradient(180deg, #eaf4ff 0%, #fffdf7 42%, #f5f0ff 100%);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    .wrap { width: min(940px, calc(100% - 32px)); margin: 0 auto; }
+    .topbar { padding: 18px 0; display: flex; justify-content: space-between; align-items: center; }
+    .brand-mini { font-weight: 900; letter-spacing: -.5px; }
+    .status { font-size: .82rem; color: #536176; background: rgba(255,255,255,.75); border: 1px solid #fff; padding: 7px 12px; border-radius: 999px; }
+    .hero {
+      position: relative; overflow: hidden; text-align: center;
+      margin: 14px auto 28px; padding: 48px 24px 42px;
+      background: var(--blue); color: white; border-radius: 30px;
+      box-shadow: 0 15px 0 var(--blue-dark), var(--shadow);
+      border: 5px solid white;
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+      border: 12px solid rgba(255,255,255,.16);
+    }
+    .hero::before { width: 150px; height: 150px; left: -62px; top: -72px; }
+    .hero::after { width: 110px; height: 110px; right: -44px; bottom: -62px; }
+    .avatar {
+      width: 112px; height: 112px; margin: 0 auto 15px; border-radius: 32px;
+      display: grid; place-items: center; background: var(--yellow); color: var(--ink);
+      border: 6px solid white; box-shadow: 0 7px 0 rgba(0,0,0,.12);
+      font-size: 3.4rem; font-weight: 1000; transform: rotate(-4deg);
+    }
+    h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.05; letter-spacing: -2px; }
+    .subtitle { margin: 13px auto 0; max-width: 520px; font-size: 1.08rem; color: #eff7ff; }
+    .hero-tags { margin-top: 20px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+    .tag { padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.2); font-weight: 750; font-size: .85rem; }
+    main { padding-bottom: 36px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 34px 4px 15px; }
+    h2 { margin: 0; font-size: 1.55rem; letter-spacing: -.6px; }
+    .eyebrow { color: var(--muted); font-size: .9rem; }
+    .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .link-card {
+      display: flex; align-items: center; gap: 13px; min-height: 94px; padding: 17px;
+      background: var(--card); border: 2px solid var(--line); border-radius: 20px;
+      text-decoration: none; box-shadow: 0 5px 0 #e6e8ee;
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+    .link-card:hover, .link-card:focus-visible { transform: translateY(-4px); box-shadow: 0 9px 0 #e6e8ee; border-color: var(--blue); outline: none; }
+    .link-icon { flex: 0 0 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; font-size: 1.5rem; }
+    .youtube .link-icon { background: #ffe5e5; }
+    .scratch .link-icon { background: #fff0cf; }
+    .discord .link-icon { background: #e9e4ff; }
+    .link-copy { min-width: 0; }
+    .link-copy strong { display: block; font-size: 1.02rem; }
+    .link-copy span { display: block; color: var(--muted); font-size: .83rem; overflow-wrap: anywhere; }
+    .arrow { margin-left: auto; color: #8a94a5; font-size: 1.25rem; }
+    .notice-list { display: grid; gap: 13px; }
+    .notice {
+      background: white; border: 2px solid var(--line); border-left: 8px solid var(--orange);
+      border-radius: 18px; padding: 18px 20px; box-shadow: 0 5px 0 #e6e8ee;
+    }
+    .notice.event { border-left-color: var(--purple); }
+    .notice.announcement { border-left-color: var(--green); }
+    .notice-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 7px; }
+    .pill { font-size: .72rem; font-weight: 900; text-transform: uppercase; letter-spacing: .6px; padding: 4px 9px; border-radius: 999px; background: #fff0cf; color: #805000; }
+    .event .pill { background: #eee8ff; color: #5d3ba4; }
+    .announcement .pill { background: #ddf8ef; color: #087653; }
+    .notice time { color: var(--muted); font-size: .82rem; }
+    .notice h3 { margin: 0 0 5px; font-size: 1.15rem; }
+    .notice p { margin: 0; color: #536176; }
+    .notice a { display: inline-block; margin-top: 10px; color: var(--blue-dark); font-weight: 800; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .empty { color: var(--muted); background: rgba(255,255,255,.7); border: 2px dashed #d7dce6; border-radius: 16px; padding: 20px; text-align: center; }
+    footer { padding: 20px 0 34px; text-align: center; color: var(--muted); font-size: .85rem; }
+    footer strong { color: var(--ink); }
+    .spark { color: var(--yellow); }
+    @media (max-width: 680px) {
+      .links { grid-template-columns: 1fr; }
+      .hero { padding: 38px 18px 34px; border-radius: 24px; }
+      .section-heading { align-items: start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand-mini"><span class="spark">★</span> SERDAIGLON</div>
+      <div class="status">✦ Mon petit coin du web</div>
+    </header>
+
+    <section class="hero" aria-labelledby="main-title">
+      <div class="avatar" aria-hidden="true">S</div>
+      <h1 id="main-title">Serdaiglon</h1>
+      <p class="subtitle">Bienvenue sur mon espace ! Retrouve ici mes créations, mes vidéos et ma communauté.</p>
+      <div class="hero-tags">
+        <span class="tag">🎮 Scratcheur</span>
+        <span class="tag">▶️ YouTubeur</span>
+        <span class="tag">✨ Créateur</span>
+      </div>
+    </section>
+
+    <main>
+      <section aria-labelledby="links-title">
+        <div class="section-heading">
+          <h2 id="links-title">Mes liens <span class="spark">★</span></h2>
+          <span class="eyebrow">Retrouve-moi partout</span>
+        </div>
+        <div class="links">
+          <a class="link-card youtube" href="https://www.youtube.com/@Serdaiglon" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon" aria-hidden="true">▶️</span>
+            <span class="link-copy"><strong>YouTube</strong><span>Mes vidéos et Shorts</span></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="link-card scratch" href="https://scratch.mit.edu/users/serdaiglon/" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon" aria-hidden="true">🐱</span>
+            <span class="link-copy"><strong>Scratch</strong><span>Mes jeux et projets</span></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="link-card discord" href="https://discord.gg/qgWN37x3zQ" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon" aria-hidden="true">💬</span>
+            <span class="link-copy"><strong>Discord</strong><span>Rejoins la communauté</span></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="news-title">
+        <div class="section-heading">
+          <h2 id="news-title">Actus & événements <span class="spark">✦</span></h2>
+          <span class="eyebrow">Les dernières nouvelles</span>
+        </div>
+        <div id="notices" class="notice-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      Fait avec <span class="spark">★</span> par <strong>Serdaiglon</strong><br>
+      © <span id="year"></span> • Tous droits réservés
+    </footer>
+  </div>
+
+  <script>
+    /*
+      AJOUTER UNE ANNONCE OU UN ÉVÉNEMENT :
+      Copie un bloc ci-dessous dans la liste "notices", en séparant les blocs par une virgule.
+
+      type : "announcement" (annonce) ou "event" (événement)
+      date : texte libre, par exemple "12 décembre 2026"
+      title : titre affiché
+      text : description
+      linkText et link : facultatifs, pour ajouter un bouton-lien dans la carte
+
+      Pour retirer une actualité, supprime simplement son bloc.
+    */
+    const notices = [
+      /*
+      {
+        type: "event",
+        date: "12 décembre 2026",
+        title: "Un événement arrive !",
+        text: "Retrouve-moi bientôt pour un événement spécial.",
+        linkText: "Voir le lien",
+        link: "https://exemple.com"
+      },
+      {
+        type: "announcement",
+        date: "12 décembre 2026",
+        title: "Nouvelle vidéo disponible",
+        text: "Une nouvelle vidéo vient de sortir sur ma chaîne YouTube.",
+        linkText: "Regarder la vidéo",
+        link: "https://www.youtube.com/@Serdaiglon"
+      }
+      */
+    ];
+
+    const container = document.getElementById("notices");
+    const escapeHTML = (value) => String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[char]));
+
+    if (notices.length === 0) {
+      container.innerHTML = '<div class="empty">📣 Aucune annonce pour le moment… Reviens bientôt !</div>';
+    } else {
+      container.innerHTML = notices.map(item => {
+        const isEvent = item.type === "event";
+        const typeLabel = isEvent ? "Événement" : "Annonce";
+        const safeLink = item.link && /^https:\/\/[^\s]+$/i.test(item.link) ? item.link : "";
+        return `
+          <article class="notice ${isEvent ? "event" : "announcement"}">
+            <div class="notice-top">
+              <span class="pill">${typeLabel}</span>
+              ${item.date ? `<time>${escapeHTML(item.date)}</time>` : ""}
+            </div>
+            <h3>${escapeHTML(item.title || "Actualité")}</h3>
+            <p>${escapeHTML(item.text || "")}</p>
+            ${safeLink ? `<a href="${escapeHTML(safeLink)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.linkText || "En savoir plus")} ↗</a>` : ""}
+          </article>`;
+      }).join("");
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
